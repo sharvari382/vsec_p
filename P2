@@ -1,0 +1,32 @@
+mkdir practical2 && cd practical2
+git init
+git remote add origin https://github.com/YOUR_USERNAME/practical2-repo.git
+echo "# Data Science Project" > README.md
+git add README.md
+git commit -m "Initial commit"
+git branch -M main
+git push -u origin main
+
+Create program1.py:
+
+text
+cat > program1.py << 'EOF'
+num = int(input("Enter a number: "))
+if num % 2 == 0:
+    print("Even")
+else:
+    print("Odd")
+EOF
+
+git add program1.py
+git commit -m "Add program1.py: even odd check"
+git push
+
+git checkout -b GIT-EXAM
+cat > program2.py << 'EOF'
+s = input("Enter a string: ")
+print("Reversed:", s[::-1])
+EOF
+git add program2.py
+git commit -m "Add program2.py: reverse string"
+git push origin GIT-EXAM
