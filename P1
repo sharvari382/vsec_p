@@ -1,0 +1,38 @@
+ Git Bash Basics
+Initialize repo, add program1.py (multiplication table), push to master, branch GIT-EXAM, add program2.py (greatest of two numbers), push, compare branches.
+
+mkdir practical1 && cd practical1
+git init
+git remote add origin https://github.com/YOUR_USERNAME/your-repo-name.git
+echo "# Data Science Project" > README.md
+git add README.md
+git commit -m "Initial commit"
+git branch -M main
+git push -u origin main
+
+Create program1.py:
+
+
+cat > program1.py << 'EOF'
+num = int(input("Enter a number: "))
+for i in range(1, 11):
+    print(f"{num} x {i} = {num * i}")
+EOF
+git add program1.py
+git commit -m "Add program1.py: multiplication table"
+git push
+Verify on GitHub web (browse repo).
+git checkout -b GIT-EXAM
+cat > program2.py << 'EOF'
+num1 = float(input("Enter first number: "))
+num2 = float(input("Enter second number: "))
+if num1 > num2:
+    print(f"{num1} is greatest")
+elif num2 > num1:
+    print(f"{num2} is greatest")
+else:
+    print("Numbers are equal")
+EOF
+git add program2.py
+git commit -m "Add program2.py: greatest of two numbers"
+git push origin GIT-EXAM
